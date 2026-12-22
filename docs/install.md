@@ -2,7 +2,7 @@
 
 ## Menjalankan ISO
 
-1. Unduh `NusaOS.iso` dan `SHA256SUMS` dari [rilis Komodo](https://github.com/hairift/NusaOS/releases/tag/v0.2.0) ke direktori yang sama.
+1. Unduh `NusaOS.iso` dan `SHA256SUMS` dari [rilis Komodo](https://github.com/hairift/NusaOS/releases/tag/v0.2.1) ke direktori yang sama.
 2. Di Linux, jalankan `sha256sum -c SHA256SUMS`. Di PowerShell, bandingkan keluaran `Get-FileHash .\NusaOS.iso -Algorithm SHA256` dengan isi `SHA256SUMS`. Jika berbeda, unduh ulang.
 3. Jalankan perintah berikut dari direktori unduhan.
 

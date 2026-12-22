@@ -15,7 +15,7 @@
 - [Arsip paket Komodo 0.1.0](paket-0.1.0.txt) mencatat paket APK pada rilis sebelumnya. Dua tambahan berasal dari cabang lain, yaitu [NetSurf](https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.22-stable/community/netsurf) 3.11-r1 dan [QuakeSpasm](https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/testing/quakespasm) 0.97.0-r0. Skrip membatasi repositori tambahan pada perintah pemasangan. Jika revisi paket pada cabang pengujian berubah, periksa kembali dependensinya sebelum memperbarui nomor versi.
 - [Skrip permainan](../tools/permainan.sh) membangun [Chocolate Doom 3.1.0](https://github.com/chocolate-doom/chocolate-doom/tree/chocolate-doom-3.1.0). Peta, suara dan gambar menggunakan [Freedoom 0.13.0](https://github.com/freedoom/freedoom/tree/v0.13.0). Data komersial DOOM tidak disertakan.
 - [Perakitan ClassiCube](../tools/kubus.sh) memakai perender SoftGPU. Pustaka X11 dan Xi menangani jendela dan masukan. Tekstur bawaan tersedia di `/root/Kubus/texpacks`.
-- [JWM](https://joewing.net/projects/jwm/) mengelola jendela dan pintasan. [Fastfetch](https://github.com/fastfetch-cli/fastfetch) membaca [komodo ASCII](../desktop/komodo.txt). Informasi sistem berasal dari kernel dan berkas identitas pada volume akar.
+- [JWM](https://joewing.net/projects/jwm/) mengelola jendela dan pintasan. [Fastfetch](https://github.com/fastfetch-cli/fastfetch) membaca [komodo ASCII](../desktop/komodo-kecil.txt). Informasi sistem berasal dari kernel dan berkas identitas pada volume akar.
 
 ## Mengubah Pesisir
 

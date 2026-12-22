@@ -1,12 +1,18 @@
 # Catatan pengujian Komodo
 
-## Versi 0.2
+## Versi 0.2.1
+
+[Uji boot ISO](https://github.com/hairift/NusaOS/actions/runs/51043062476) menjalankan Fastfetch dari Bash di QEMU. [Tangkapan layar](gambar/fastfetch.png) memperlihatkan logo dan informasi sistem sampai prompt kembali.
+
+Pada disk pengembangan, perintah `fastfetch` dari Bash dan pintasan **Ctrl+Alt+F** menampilkan komodo kecil secara utuh. Logo menggunakan 47 kolom dan 18 baris di terminal 100 × 26. Ukuran huruf tetap 13 piksel. Rasio kolom terhadap baris berubah kurang dari 0,5% dibandingkan logo 130 × 50.
+
+## Versi 0.2.0
 
 Pengujian aplikasi dilakukan melalui QEMU TCG dengan CPU `max`, satu inti, RAM 2.384 MiB, VGA VMware dan pengendali E1000. Disk virtual AHCI dijalankan dengan `-snapshot`. Pengujian menggunakan resolusi 1920 × 1080. Gambar diambil dengan `screendump` dari monitor QEMU dan dikonversi ke PNG atau JPEG. Lihat [langkah uji aplikasi](aplikasi.md).
 
 | Uji | Pengamatan |
 | --- | --- |
-| ISO bersih | [Perakitan GitHub](https://github.com/hairift/NusaOS/actions/runs/51038870124) dengan RAM 4 GiB, BIOS dan CD virtio-scsi. [Desktop](gambar/desktop.png), [Tentang](gambar/tentang.png) dan [Fastfetch](gambar/fastfetch.png) direkam dari ISO. |
+| ISO bersih | [Perakitan GitHub](https://github.com/hairift/NusaOS/actions/runs/51038870124) dengan RAM 4 GiB, BIOS dan CD virtio-scsi. [Desktop](https://github.com/hairift/NusaOS/blob/v0.2.0/docs/gambar/desktop.png), [Tentang](https://github.com/hairift/NusaOS/blob/v0.2.0/docs/gambar/tentang.png) dan [Fastfetch](https://github.com/hairift/NusaOS/blob/v0.2.0/docs/gambar/fastfetch.png) direkam dari ISO. |
 | NetSurf | Artikel Pulau Padar dimuat melalui HTTPS dengan beberapa ikon tidak sempurna. Artikel Indonesia tertahan saat diproses. |
 | HexChat | Koneksi awal ke Libera.Chat melalui port 6697 menampilkan TLS 1.3. Tidak ada pengujian percakapan. |
 | Uji terpisah PTY | `python3 tools/uji-pty.py` menguji penulisan 20.000 bita, perluasan baris baru, penyangga penuh, mode nonblokir dan penutupan terminal dengan pembaca simulasi. |

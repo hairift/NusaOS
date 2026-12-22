@@ -6,7 +6,9 @@ Tekan **Ctrl+Alt+T** dan ketik `fastfetch` lalu tekan **Enter**. Pintasan **Ctrl
 
 ![Fastfetch dari prompt Bash](gambar/fastfetch.png)
 
-Terminal st memakai JetBrains Mono pada ukuran 13 piksel. [Gambar ASCII](../desktop/komodo.txt) berasal dari berkas pemilik proyek. Ruang kosong di luar gambar dipangkas untuk memuat 130 kolom dan 50 baris. [Pengaturan Fastfetch](../target/root/.config/fastfetch/config.jsonc) menempatkan informasi mengenai sistem di sebelah kanan.
+Terminal st memakai JetBrains Mono 13 piksel dan membuka jendela 100 kolom × 26 baris. [Komodo kecil](../desktop/komodo-kecil.txt) memakai 47 kolom × 18 baris. [Gambar asli](../desktop/komodo.txt) tetap tersedia dalam ukuran 130 × 50. Untuk melihatnya, maksimalkan terminal dengan **Alt+F10** lalu jalankan `fastfetch --file /opt/nusa/komodo.txt`.
+
+[Pengaturan Fastfetch](../target/root/.config/fastfetch/config.jsonc) menempatkan informasi sistem di sebelah kanan.
 
 ```sh
 which fastfetch

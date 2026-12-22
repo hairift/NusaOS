@@ -4,7 +4,7 @@
 
 NusaOS adalah sistem operasi eksperimental x86-64 dengan kernel monolitik dalam C dan Assembly. Desktop **Pesisir** memadukan Xorg, pengelola jendela JWM, panel aplikasi, dan lima pilihan [latar Nusantara](docs/latar.md).
 
-[Unduh ISO 0.2.0 dan SHA-256](https://github.com/hairift/NusaOS/releases/tag/v0.2.0) · [Panduan menjalankan](docs/install.md) · [Arsitektur](docs/arsitektur.md) · [Ikut mengembangkan](docs/contributing.md)
+[Unduh ISO 0.2.1 dan SHA-256](https://github.com/hairift/NusaOS/releases/tag/v0.2.1) · [Panduan menjalankan](docs/install.md) · [Arsitektur](docs/arsitektur.md) · [Ikut mengembangkan](docs/contributing.md)
 
 ![Perintah fastfetch di terminal NusaOS dengan komodo ASCII](docs/gambar/fastfetch.png)
 
