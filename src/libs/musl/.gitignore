@@ -1,0 +1,4 @@
+/nusaos-build/
+/musl-*.tar.gz
+
+/musl-*/

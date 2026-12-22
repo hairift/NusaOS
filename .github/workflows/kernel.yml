@@ -1,0 +1,21 @@
+name: Uji kernel dan desktop
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan alat
+        run: sudo apt-get update && sudo apt-get install -y nasm libxft-dev libpng-dev
+      - name: Periksa sumber dan konfigurasi
+        run: |
+          bash -n tools/citra.sh
+          bash -n tools/rakit.sh
+          bash -n tools/permainan.sh
+          bash -n tools/disk-nusa.sh
+          python3 tools/periksa.py
+          gcc -Wall -Wextra -O2 src/software/pesisir.c $(pkg-config --cflags --libs xft x11 libpng) -o /tmp/nusa-info
+      - name: Bangun kernel x86-64
+        run: make kernel && readelf -h target/boot/kernel.bin

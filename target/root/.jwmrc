@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<JWM>
+  <IconPath>/opt/nusa/ikon</IconPath>
+  <RootMenu onroot="13" height="38">
+    <Program icon="nusa.svg" label="Tentang NusaOS">nusa-info</Program>
+    <Separator/>
+    <Program icon="berkas.svg" label="Berkas">thunar /root</Program>
+    <Program icon="web.svg" label="Peramban">links -g</Program>
+    <Program icon="catat.svg" label="Catatan">nedit</Program>
+    <Program icon="terminal.svg" label="Terminal">st</Program>
+    <Program icon="foto.svg" label="Galeri">feh -Z -g 780x480 /opt/nusa/*.png</Program>
+    <Program icon="putar.svg" label="Pemutar video">mpv --no-audio --player-operation-mode=pseudo-gui</Program>
+    <Program icon="main.svg" label="DOOM · Freedoom">chocolate-doom -iwad /usr/share/games/doom/freedoom1.wad -nosound -window -width 800</Program>
+    <Menu icon="alat.svg" label="Peralatan" height="36">
+      <Program label="Kalkulator">xcalc</Program>
+      <Program label="NetSurf">netsurf-gtk3</Program>
+      <Program label="Pantau sistem">st -e htop</Program>
+      <Program label="Percakapan IRC">hexchat</Program>
+      <Program label="Fastfetch">st -g 86x18 -t NusaOS -e bash -c "fastfetch; exec bash"</Program>
+      <Program label="Simpan layar">scrot /root/Layar-%Y%m%d-%H%M%S.png</Program>
+      <Program label="Pulihkan latar Padar">feh --bg-fill /opt/nusa/padar.png</Program>
+      <Restart label="Muat ulang panel"/>
+    </Menu>
+    <Separator/>
+    <Exit label="Keluar ke konsol" confirm="false"/>
+  </RootMenu>
+  <Desktops width="2" height="1"/>
+  <Tray x="0" y="-1" height="48" border="0">
+    <Spacer width="12"/>
+    <TrayButton icon="nusa.svg" popup="Mulai" width="46">root:1</TrayButton>
+    <Spacer width="12"/>
+    <TrayButton icon="berkas.svg" popup="Berkas" width="44">exec:thunar /root</TrayButton>
+    <TrayButton icon="web.svg" popup="Peramban" width="44">exec:links -g</TrayButton>
+    <TrayButton icon="terminal.svg" popup="Terminal" width="44">exec:st</TrayButton>
+    <TrayButton icon="catat.svg" popup="Catatan" width="44">exec:nedit</TrayButton>
+    <TrayButton icon="foto.svg" popup="Galeri" width="44">exec:feh -Z -g 780x480 /opt/nusa/*.png</TrayButton>
+    <Spacer width="16"/>
+    <TaskList maxwidth="195"/>
+    <Dock/>
+    <TrayButton icon="alat.svg" popup="Pantau sistem" width="40">exec:st -e htop</TrayButton>
+    <Clock format="  %d/%m    %H:%M  "><Button mask="1">exec:xclock</Button></Clock>
+    <TrayButton label="│" popup="Tampilkan desktop" width="14">showdesktop</TrayButton>
+  </Tray>
+  <WindowStyle decorations="flat">
+    <Font>DejaVu Sans-10:bold</Font><Width>2</Width><Height>34</Height><Corner>9</Corner>
+    <Foreground>#c5d4db</Foreground><Background>#304453</Background>
+    <Active><Foreground>#ffffff</Foreground><Background>#152835</Background></Active>
+  </WindowStyle>
+  <TrayStyle decorations="flat">
+    <Font>DejaVu Sans-10</Font><Background>#10212e</Background><Foreground>#f1f9ff</Foreground>
+    <Active><Background>#234152</Background><Foreground>#ffffff</Foreground></Active>
+  </TrayStyle>
+  <TaskListStyle decorations="flat" list="current">
+    <Font>DejaVu Sans-10</Font><Foreground>#c7dbe4</Foreground><Background>#10212e</Background>
+    <Active><Foreground>#ffffff</Foreground><Background>#235361</Background></Active>
+  </TaskListStyle>
+  <MenuStyle decorations="flat">
+    <Font>DejaVu Sans-11</Font><Foreground>#f1faff</Foreground><Background>#172c39</Background>
+    <Active><Foreground>#ffffff</Foreground><Background>#116c71</Background></Active>
+  </MenuStyle>
+  <Key mask="CA" key="i">exec:nusa-info</Key>
+  <Key mask="CA" key="f">exec:st -g 86x18 -t NusaOS -e bash -c "fastfetch; exec bash"</Key>
+  <Key mask="4" key="e">exec:thunar /root</Key>
+  <Key mask="4" key="d">showdesktop</Key>
+  <Key mask="C" key="Escape">root:1</Key>
+  <Key mask="CA" key="t">exec:st</Key>
+    <Key key="Up">up</Key>
+    <Key key="Down">down</Key>
+    <Key key="Right">right</Key>
+    <Key key="Left">left</Key>
+    <Key key="h">left</Key>
+    <Key key="j">down</Key>
+    <Key key="k">up</Key>
+    <Key key="l">right</Key>
+    <Key key="Return">select</Key>
+    <Key key="Escape">escape</Key>
+
+    <Key mask="A" key="Tab">nextstacked</Key>
+    <Key mask="A" key="F4">close</Key>
+    <Key mask="A" key="#">desktop#</Key>
+    <Key mask="A" key="F1">root:1</Key>
+    <Key mask="A" key="F2">window</Key>
+    <Key mask="A" key="F10">maximize</Key>
+    <Key mask="A" key="Right">rdesktop</Key>
+    <Key mask="A" key="Left">ldesktop</Key>
+    <Key mask="A" key="Up">udesktop</Key>
+    <Key mask="A" key="Down">ddesktop</Key>
+
+    <Mouse context="root" button="4">ldesktop</Mouse>
+    <Mouse context="root" button="5">rdesktop</Mouse>
+
+    <Mouse context="title" button="1">move</Mouse>
+    <Mouse context="title" button="2">move</Mouse>
+    <Mouse context="title" button="3">window</Mouse>
+    <Mouse context="title" button="4">shade</Mouse>
+    <Mouse context="title" button="5">shade</Mouse>
+    <Mouse context="title" button="11">maximize</Mouse>
+
+    <Mouse context="icon" button="1">window</Mouse>
+    <Mouse context="icon" button="2">move</Mouse>
+    <Mouse context="icon" button="3">window</Mouse>
+    <Mouse context="icon" button="4">shade</Mouse>
+    <Mouse context="icon" button="5">shade</Mouse>
+
+    <Mouse context="border" button="1">resize</Mouse>
+    <Mouse context="border" button="2">move</Mouse>
+    <Mouse context="border" button="3">window</Mouse>
+
+    <Mouse context="close" button="-1">close</Mouse>
+    <Mouse context="close" button="2">move</Mouse>
+    <Mouse context="close" button="-3">close</Mouse>
+
+    <Mouse context="maximize" button="-1">maximize</Mouse>
+    <Mouse context="maximize" button="-2">maxv</Mouse>
+    <Mouse context="maximize" button="-3">maxh</Mouse>
+
+    <Mouse context="minimize" button="-1">minimize</Mouse>
+    <Mouse context="minimize" button="2">move</Mouse>
+    <Mouse context="minimize" button="-3">shade</Mouse>
+
+</JWM>

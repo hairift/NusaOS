@@ -1,0 +1,24 @@
+NusaOS 0.1.0 — Komodo
+Perubahan oleh hairift, 22 Desember 2026.
+
+Kernel dan perangkat pengembangan berasal dari kode GPLv3 milik Panagiotis
+(MalwarePad) dan kontributor. Pengenal repositori GitHub asal 416483524.
+Metadata dan alamat sumber tersedia di https://api.github.com/repositories/416483524
+Pemberitahuan hak cipta tetap berlaku di masing-masing berkas.
+
+Perubahan mencakup jalur boot ISO, pembacaan Ext2, dukungan kompilasi GCC,
+identitas sistem, lokalisasi sebagian kode, perakitan aplikasi, desktop
+Pesisir, ikon, konfigurasi Fastfetch dan program Tentang NusaOS.
+
+Lisensi kernel tercantum dalam LICENSE. Komponen lain mengikuti lisensi
+masing-masing, termasuk lwIP, dlmalloc, printf, Limine, uACPI, musl,
+Xorg, JWM serta paket Alpine. Rujukan sumber tersedia di docs/arsitektur.md.
+
+Logo komodo disediakan oleh pemilik proyek. Latar Padar adalah ilustrasi
+lanskap digital yang dibuat dengan bantuan generator gambar. Ikon Pesisir
+dibuat dalam SVG. Tangkapan layar menunjukkan aplikasi dan karya visual
+yang hak ciptanya tetap pada pencipta masing-masing.
+
+Chocolate Doom 3.1.0 menggunakan data Freedoom 0.13.0.
+Freedoom © 2001–2024 Contributors to the Freedoom project.
+Lihat salinan lisensi Freedoom dalam direktori lisensi.

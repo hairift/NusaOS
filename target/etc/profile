@@ -1,0 +1,6 @@
+export PATH=/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin
+export LANG=C.UTF-8 HOME=/root SHELL=/bin/bash
+export LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=dummy
+export SDL_RENDER_DRIVER=software
+export XDG_CURRENT_DESKTOP=Pesisir
+PS1='\[\033[01;36m\]\u@\h\[\033[00m\] \w $ '

@@ -1,0 +1,6 @@
+source /etc/profile
+cd /root
+rm -f /var/log/Xorg.0.log /tmp/.X0-lock
+printf d > /sys/nusaConsole
+xinit /bin/bash /root/.xinitrc -- /usr/libexec/Xorg :0 -nolisten tcp
+printf e > /sys/nusaConsole

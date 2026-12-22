@@ -1,0 +1,14 @@
+/build/
+/disk.img
+/disk.vmdk
+/*.iso
+/*.iso.xz
+/SHA256SUMS
+/test.png
+/target/boot/kernel.bin
+/src/bootloader/limine/
+/src/bootloader/.version
+/.version_uacpi
+*.o
+*.pcapng
+.idea/
