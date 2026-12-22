@@ -19,6 +19,7 @@ jobs:
           bash -n tools/permainan.sh
           bash -n tools/disk-nusa.sh
           python3 tools/periksa.py
+          python3 tools/uji-pty.py
           gcc -Wall -Wextra -O2 src/software/pesisir.c $(pkg-config --cflags --libs xft x11 libpng) -o /tmp/nusa-info
       - name: Bangun kernel x86-64
         run: make kernel && readelf -h target/boot/kernel.bin
