@@ -91,6 +91,12 @@ HexChat menampilkan TLS 1.3 dan `TLS_AES_256_GCM_SHA384` ketika terhubung. Pemer
 
 ## Quake di disk pengembangan
 
+Ketiga jendela ini berjalan pada satu mesin virtual. Saat beralih jendela, ClassiCube dapat menampilkan menu jeda.
+
+![Tiga permainan pada satu desktop](gambar/tiga-gim.png)
+
+[Lihat menu ketiga permainan](gambar/menu-gim.jpg)
+
 ![Demo SDLQuake bersama ClassiCube di latar Ombak Bali](gambar/quake.png)
 
 ISO memuat QuakeSpasm, tetapi jalur GLX dinonaktifkan. Untuk uji gambar ini saya memakai [SDLQuake](https://github.com/ahefner/sdlquake/tree/c2b564d740974dcb629ebf29a3b9c5ca719669e2) dengan SDL 1.2 melalui pustaka kompatibilitas SDL2. Demo muncul setelah UDP dinonaktifkan. Tanpa `-noudp`, proses berhenti saat inisialisasi jaringan. Saya belum menguji permainan baru atau jaringan multipemain.

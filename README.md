@@ -40,9 +40,9 @@ Lihat [perintah dan hasil uji aplikasi](docs/aplikasi.md). Gambar diambil langsu
 | **Freedoom dalam Chocolate Doom** | **Pesisir saat fajar di Bromo** |
 | ![Freedoom](docs/gambar/permainan.png) | ![Pilihan latar Bromo](docs/gambar/bromo.jpg) |
 
-**Quake dan ClassiCube**
+**Quake, Freedoom dan ClassiCube dalam satu sesi**
 
-![Demo Quake dan dunia ClassiCube pada disk uji](docs/gambar/quake.png)
+![Tiga permainan di Pesisir](docs/gambar/tiga-gim.png)
 
 ## Pintasan desktop
 
