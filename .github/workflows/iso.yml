@@ -18,6 +18,7 @@ jobs:
       - name: Bangun dari direktori bersih
         run: |
           make kernel
+          mkdir -p build/uji
           sudo make iso
           sha256sum NusaOS.iso > SHA256SUMS
           e2fsck -fn build/iso/akar.img
