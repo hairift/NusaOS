@@ -1,4 +1,4 @@
-NusaOS 0.1.0 — Komodo
+NusaOS 0.2.0 — Komodo
 Perubahan oleh hairift, 22 Desember 2026.
 
 Kernel dan perangkat pengembangan berasal dari kode GPLv3 milik Panagiotis
@@ -22,3 +22,9 @@ yang hak ciptanya tetap pada pencipta masing-masing.
 Chocolate Doom 3.1.0 menggunakan data Freedoom 0.13.0.
 Freedoom © 2001–2024 Contributors to the Freedoom project.
 Lihat salinan lisensi Freedoom dalam direktori lisensi.
+
+Versi 0.2 menambahkan penanganan keluaran panjang pada terminal semu,
+logo ASCII dari pemilik proyek, JetBrains Mono dan empat ilustrasi latar.
+ClassiCube © 2014–2024 UnknownShadow200, lisensi BSD 3-Clause.
+Berkas lisensi dan kredit tersedia di /usr/share/doc/ClassiCube pada citra.
+Sumber https://github.com/ClassiCube/ClassiCube

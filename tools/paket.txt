@@ -61,3 +61,6 @@ xorg-server
 xsetroot
 xterm
 xz
+font-jetbrains-mono
+libxi-dev
+dbus-x11

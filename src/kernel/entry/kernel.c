@@ -95,7 +95,7 @@ void _start(void) {
     printf("Peringatan: disk sistem tidak ditemukan!\n");
 
   printf("=========================================\n");
-  printf("==      NusaOS 0.1  |  Komodo          ==\n");
+  printf("==      NusaOS 0.2  |  Komodo          ==\n");
   printf("==      Copyright MalwarePad 2025      ==\n");
   printf("=========================================\n\n");
 

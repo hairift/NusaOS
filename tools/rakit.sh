@@ -22,10 +22,12 @@ fi
 if [[ ! -x "$akar/usr/bin/chocolate-doom" ]]; then
     bash tools/permainan.sh
 fi
+bash tools/kubus.sh
 # Kedua aplikasi ini belum tersedia di cabang 3.21.
 chroot "$akar" apk add -X https://dl-cdn.alpinelinux.org/alpine/v3.22/community -X https://dl-cdn.alpinelinux.org/alpine/edge/testing netsurf=3.11-r1 quakespasm=0.97.0-r0
 cp desktop/os-release "$akar/usr/lib/os-release"
 mkdir -p "$akar/usr/local/bin"
+install -m755 desktop/terminal-nusa desktop/latar-nusa "$akar/usr/local/bin/"
 cp -r src/software "$akar/tmp/"
 chroot "$akar" bash -ec '
 cd /tmp/software

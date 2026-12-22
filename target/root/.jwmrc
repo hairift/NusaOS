@@ -7,18 +7,25 @@
     <Program icon="berkas.svg" label="Berkas">thunar /root</Program>
     <Program icon="web.svg" label="Peramban">links -g</Program>
     <Program icon="catat.svg" label="Catatan">nedit</Program>
-    <Program icon="terminal.svg" label="Terminal">st</Program>
-    <Program icon="foto.svg" label="Galeri">feh -Z -g 780x480 /opt/nusa/*.png</Program>
-    <Program icon="putar.svg" label="Pemutar video">mpv --no-audio --player-operation-mode=pseudo-gui</Program>
+    <Program icon="terminal.svg" label="Terminal">terminal-nusa</Program>
+    <Program icon="foto.svg" label="Galeri">feh -Z -g 780x480 /opt/nusa/*.png /opt/nusa/latar/*.png</Program>
+    <Program icon="putar.svg" label="Pemutar video">mpv --vo=x11 --no-audio --player-operation-mode=pseudo-gui</Program>
     <Program icon="main.svg" label="DOOM · Freedoom">chocolate-doom -iwad /usr/share/games/doom/freedoom1.wad -nosound -window -width 800</Program>
+    <Program icon="main.svg" label="ClassiCube">cd /root/Kubus &amp;&amp; exec ClassiCube Nusa</Program>
+    <Menu icon="foto.svg" label="Latar desktop" height="36">
+      <Program label="Pulau Padar">latar-nusa padar</Program>
+      <Program label="Gunung Bromo">latar-nusa bromo</Program>
+      <Program label="Ombak Bali">latar-nusa ombak</Program>
+      <Program label="Sawah Sidemen">latar-nusa sidemen</Program>
+      <Program label="Malam Raja Ampat">latar-nusa raja-ampat</Program>
+    </Menu>
     <Menu icon="alat.svg" label="Peralatan" height="36">
       <Program label="Kalkulator">xcalc</Program>
       <Program label="NetSurf">netsurf-gtk3</Program>
-      <Program label="Pantau sistem">st -e htop</Program>
+      <Program label="Pantau sistem">terminal-nusa pantau</Program>
       <Program label="Percakapan IRC">hexchat</Program>
-      <Program label="Fastfetch">st -g 86x18 -t NusaOS -e bash -c "fastfetch; exec bash"</Program>
+      <Program label="Fastfetch">terminal-nusa info</Program>
       <Program label="Simpan layar">scrot /root/Layar-%Y%m%d-%H%M%S.png</Program>
-      <Program label="Pulihkan latar Padar">feh --bg-fill /opt/nusa/padar.png</Program>
       <Restart label="Muat ulang panel"/>
     </Menu>
     <Separator/>
@@ -31,13 +38,13 @@
     <Spacer width="12"/>
     <TrayButton icon="berkas.svg" popup="Berkas" width="44">exec:thunar /root</TrayButton>
     <TrayButton icon="web.svg" popup="Peramban" width="44">exec:links -g</TrayButton>
-    <TrayButton icon="terminal.svg" popup="Terminal" width="44">exec:st</TrayButton>
+    <TrayButton icon="terminal.svg" popup="Terminal" width="44">exec:terminal-nusa</TrayButton>
     <TrayButton icon="catat.svg" popup="Catatan" width="44">exec:nedit</TrayButton>
-    <TrayButton icon="foto.svg" popup="Galeri" width="44">exec:feh -Z -g 780x480 /opt/nusa/*.png</TrayButton>
+    <TrayButton icon="foto.svg" popup="Galeri" width="44">exec:feh -Z -g 780x480 /opt/nusa/*.png /opt/nusa/latar/*.png</TrayButton>
     <Spacer width="16"/>
     <TaskList maxwidth="195"/>
     <Dock/>
-    <TrayButton icon="alat.svg" popup="Pantau sistem" width="40">exec:st -e htop</TrayButton>
+    <TrayButton icon="alat.svg" popup="Pantau sistem" width="40">exec:terminal-nusa pantau</TrayButton>
     <Clock format="  %d/%m    %H:%M  "><Button mask="1">exec:xclock</Button></Clock>
     <TrayButton label="│" popup="Tampilkan desktop" width="14">showdesktop</TrayButton>
   </Tray>
@@ -59,11 +66,11 @@
     <Active><Foreground>#ffffff</Foreground><Background>#116c71</Background></Active>
   </MenuStyle>
   <Key mask="CA" key="i">exec:nusa-info</Key>
-  <Key mask="CA" key="f">exec:st -g 86x18 -t NusaOS -e bash -c "fastfetch; exec bash"</Key>
+  <Key mask="CA" key="f">exec:terminal-nusa info</Key>
   <Key mask="4" key="e">exec:thunar /root</Key>
   <Key mask="4" key="d">showdesktop</Key>
   <Key mask="C" key="Escape">root:1</Key>
-  <Key mask="CA" key="t">exec:st</Key>
+  <Key mask="CA" key="t">exec:terminal-nusa</Key>
     <Key key="Up">up</Key>
     <Key key="Down">down</Key>
     <Key key="Right">right</Key>

@@ -1,0 +1,55 @@
+name: Rakit ISO Komodo
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  rakit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Siapkan peralatan dan periksa sumber
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y nasm xorriso e2fsprogs mtools fdisk qemu-system-x86 imagemagick
+          python3 tools/periksa.py
+      - name: Bangun dari direktori bersih
+        run: |
+          make kernel
+          sudo make iso
+          sha256sum NusaOS.iso > SHA256SUMS
+          e2fsck -fn build/iso/akar.img
+      - name: Jalankan terminal dari ISO
+        run: |
+          python3 tools/uji-boot.py --scsi
+          for f in build/uji/*.ppm; do convert "$f" "${f%.ppm}.png"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verifikasi
+          path: build/uji/*.png
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: komodo
+          path: |
+            NusaOS.iso
+            SHA256SUMS
+          retention-days: 1
+  draf:
+    needs: rakit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: komodo
+      - name: Buat draf untuk pemeriksaan visual
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create v0.2.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "NusaOS 0.2.0 · Komodo" --notes "Pengujian desktop Pesisir" NusaOS.iso SHA256SUMS

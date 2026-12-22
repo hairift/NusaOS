@@ -1,0 +1,20 @@
+#!/bin/bash
+set -eu
+pilihan="$HOME/.config/latar-nusa"
+nama=${1:-padar}
+if [[ $# == 0 ]]; then
+    if [[ -f "$HOME/latarku.png" ]]; then
+        exec feh --no-fehbg --bg-fill "$HOME/latarku.png"
+    fi
+    if [[ -s "$pilihan" ]]; then read -r nama < "$pilihan" || nama=padar; fi
+fi
+case "$nama" in
+    bromo|ombak|sidemen|raja-ampat) gambar="/opt/nusa/latar/$nama.png" ;;
+    padar) gambar=/opt/nusa/padar.png ;;
+    *) echo 'Latar tidak dikenal' >&2; exit 2 ;;
+esac
+feh --no-fehbg --bg-fill "$gambar"
+if [[ $# != 0 ]]; then
+    mkdir -p "$HOME/.config"
+    printf '%s\n' "$nama" > "$pilihan"
+fi

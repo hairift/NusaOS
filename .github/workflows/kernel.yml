@@ -13,6 +13,9 @@ jobs:
         run: |
           bash -n tools/citra.sh
           bash -n tools/rakit.sh
+          bash -n tools/kubus.sh
+          bash -n desktop/latar-nusa
+          bash -n desktop/terminal-nusa
           bash -n tools/permainan.sh
           bash -n tools/disk-nusa.sh
           python3 tools/periksa.py

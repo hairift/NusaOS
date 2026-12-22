@@ -22,3 +22,11 @@ for halaman in [akar / "README.md", *akar.glob("docs/*.md")]:
 paket = set((akar / "tools/paket.txt").read_text().splitlines())
 assert {"fastfetch", "jwm", "freedoom", "xorg-server", "st", "feh"} <= paket
 print("Konfigurasi panel, ikon, tautan lokal, logo dan paket utama tersedia.")
+baris = (akar / "desktop" / logo).read_text().splitlines()
+assert len(baris) == 50 and max(map(len, baris)) == 130
+assert {"font-jetbrains-mono", "libxi-dev"} <= paket
+for item in panel.iter("Program"):
+    if item.text and item.text.startswith("latar-nusa "):
+        nama = item.text.split()[1]
+        berkas = "padar.png" if nama == "padar" else f"latar/{nama}.png"
+        assert (akar / "desktop" / berkas).is_file(), nama

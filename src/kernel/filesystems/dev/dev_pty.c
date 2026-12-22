@@ -165,20 +165,23 @@ size_t ptmxRead(OpenFile *fd, uint8_t *out, size_t limit) {
 }
 
 size_t ptmxWrite(OpenFile *fd, uint8_t *in, size_t limit) {
-  assert(limit <= PTY_BUFF_SIZE); // todo
+  if (!limit)
+    return 0;
   PtyPair *pair = fd->dir;
-  // if (in[0] == 3) { // also has to be dynamic from termios
-  //   syscallKill(-pair->ctrlPgid, SIGINT);
-  //   debugf("doned!\n");
-  //   return limit;
-  // }
+  bool gema;
+  size_t jumlah;
   while (true) {
     spinlockAcquire(&pair->LOCK_PTY);
     if (!pair->slaveFds) {
       spinlockRelease(&pair->LOCK_PTY);
       return 0;
     }
-    if ((pair->ptrSlave + limit) < PTY_BUFF_SIZE)
+    jumlah = MIN(limit, PTY_BUFF_SIZE - pair->ptrSlave);
+    gema = (pair->term.c_lflag & ICANON) && (pair->term.c_lflag & ECHO);
+    // Sisakan ruang untuk CR dan LF saat menggemakan masukan.
+    if (gema)
+      jumlah = MIN(jumlah, (PTY_BUFF_SIZE - pair->ptrMaster) / 2);
+    if (jumlah)
       break;
     if (fd->flags & O_NONBLOCK) {
       spinlockRelease(&pair->LOCK_PTY);
@@ -188,23 +191,19 @@ size_t ptmxWrite(OpenFile *fd, uint8_t *in, size_t limit) {
     handControl();
   }
 
-  // we already have a lock in our hands
-  memcpy(&pair->bufferSlave[pair->ptrSlave], in, limit);
+  uint8_t *awal = &pair->bufferSlave[pair->ptrSlave];
+  memcpy(awal, in, jumlah);
   if (pair->term.c_iflag & ICRNL)
-    for (size_t i = 0; i < limit; i++) {
-      if (pair->bufferSlave[pair->ptrSlave + i] == '\r')
-        pair->bufferSlave[pair->ptrSlave + i] = '\n';
-    }
-  pair->ptrSlave += limit;
-  if (pair->term.c_lflag & ICANON && pair->term.c_lflag & ECHO) {
-    assert(ptsWriteInner(pair, &pair->bufferSlave[pair->ptrSlave - limit],
-                         limit) == limit);
-  }
-  // hexDump("fr", in, limit, 32, debugf);
+    for (size_t i = 0; i < jumlah; ++i)
+      if (awal[i] == '\r')
+        awal[i] = '\n';
+  pair->ptrSlave += jumlah;
+  if (gema)
+    ptsWriteInner(pair, awal, jumlah);
 
   spinlockRelease(&pair->LOCK_PTY);
   pollInstanceRing((size_t)pair, EPOLLIN);
-  return limit;
+  return jumlah;
 }
 
 size_t ptmxIoctl(OpenFile *fd, uint64_t request, void *arg) {
@@ -253,7 +252,9 @@ int ptmxInternalPoll(OpenFile *fd, int events) {
   spinlockAcquire(&pair->LOCK_PTY);
   if (ptmxDataAvail(pair) > 0 && events & EPOLLIN)
     revents |= EPOLLIN;
-  if (pair->ptrSlave < PTY_BUFF_SIZE && events & EPOLLOUT)
+  if (pair->ptrSlave < PTY_BUFF_SIZE && (events & EPOLLOUT) &&
+      (!(pair->term.c_lflag & ICANON) || !(pair->term.c_lflag & ECHO) ||
+       pair->ptrMaster + 2 <= PTY_BUFF_SIZE))
     revents |= EPOLLOUT;
   spinlockRelease(&pair->LOCK_PTY);
 
@@ -398,13 +399,13 @@ size_t ptsWriteInner(PtyPair *pair, uint8_t *in, size_t limit) {
   for (size_t i = 0; i < limit; ++i) {
     uint8_t ch = in[i];
     if (doTranslate && ch == '\n') {
-      if ((pair->ptrMaster + 2) >= PTY_BUFF_SIZE)
+      if ((pair->ptrMaster + 2) > PTY_BUFF_SIZE)
         break;
       pair->bufferMaster[pair->ptrMaster++] = '\r';
       pair->bufferMaster[pair->ptrMaster++] = '\n';
       written++;
     } else {
-      if ((pair->ptrMaster + 1) >= PTY_BUFF_SIZE)
+      if ((pair->ptrMaster + 1) > PTY_BUFF_SIZE)
         break;
       pair->bufferMaster[pair->ptrMaster++] = ch;
       written++;
@@ -414,31 +415,28 @@ size_t ptsWriteInner(PtyPair *pair, uint8_t *in, size_t limit) {
 }
 
 size_t ptsWrite(OpenFile *fd, uint8_t *in, size_t limit) {
-  assert(limit <= PTY_BUFF_SIZE); // todo
   PtyPair *pair = fd->dir;
-  while (true) {
+  size_t selesai = 0;
+
+  // Satu keluaran aplikasi dapat melebihi kapasitas terminal. Lepas kunci
+  // sebelum memberi kesempatan pembaca mengosongkan penyangga.
+  while (selesai < limit) {
     spinlockAcquire(&pair->LOCK_PTY);
     if (!pair->masterFds) {
       spinlockRelease(&pair->LOCK_PTY);
-      // TODO: kirim SIGHUP ketika master ditutup, cek kontrol term / grup
-      return ERR(EIO);
+      return selesai ? selesai : ERR(EIO);
     }
-    if ((pair->ptrMaster + limit) < PTY_BUFF_SIZE)
-      break;
-    if (fd->flags & O_NONBLOCK) {
-      spinlockRelease(&pair->LOCK_PTY);
-      return ERR(EWOULDBLOCK);
-    }
+    size_t ditulis = ptsWriteInner(pair, in + selesai, limit - selesai);
     spinlockRelease(&pair->LOCK_PTY);
-    handControl();
+    selesai += ditulis;
+    if (ditulis)
+      pollInstanceRing((size_t)pair, EPOLLIN);
+    if (fd->flags & O_NONBLOCK)
+      return selesai ? selesai : ERR(EWOULDBLOCK);
+    if (selesai < limit)
+      handControl();
   }
-
-  // we already have a lock in our hands
-  size_t written = ptsWriteInner(pair, in, limit);
-
-  spinlockRelease(&pair->LOCK_PTY);
-  pollInstanceRing((size_t)pair, EPOLLIN);
-  return written;
+  return selesai;
 }
 
 size_t ptsIoctl(OpenFile *fd, uint64_t request, void *arg) {

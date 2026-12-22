@@ -1,0 +1,9 @@
+#!/bin/bash
+# Terminal cukup lebar untuk logo penuh dan kolom informasi di sebelahnya.
+set -eu
+ukuran=(-f 'JetBrains Mono:pixelsize=13' -g 190x54 -t 'Terminal NusaOS')
+case "${1:-}" in
+    info) exec st "${ukuran[@]}" -e bash -ic 'fastfetch; exec bash' ;;
+    pantau) exec st -f 'JetBrains Mono:pixelsize=15' -e htop ;;
+    *) exec st "${ukuran[@]}" ;;
+esac

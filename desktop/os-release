@@ -1,5 +1,5 @@
 NAME="NusaOS"
 ID=nusaos
-VERSION_ID=0.1.0
-PRETTY_NAME="NusaOS 0.1 Komodo"
+VERSION_ID=0.2.0
+PRETTY_NAME="NusaOS 0.2 Komodo"
 HOME_URL="https://github.com/hairift/NusaOS"
