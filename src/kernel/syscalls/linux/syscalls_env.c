@@ -26,8 +26,8 @@ static size_t syscallGetcwd(char *buff, size_t size) {
 // Beware the 65 character limit!
 char sysname[] = "NusaOS";
 char nodename[] = "NusaOS";
-char release[] = "0.2.0";
-char version[] = "0.2.0";
+char release[] = "0.2.1";
+char version[] = "0.2.1";
 char machine[] = "x86_64";
 
 #define SYSCALL_UNAME 63

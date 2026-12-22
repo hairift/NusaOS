@@ -1,7 +1,7 @@
 {
   "logo": {
     "type": "file",
-    "source": "/opt/nusa/komodo.txt",
+    "source": "/opt/nusa/komodo-kecil.txt",
     "color": {
       "1": "36;1"
     },
@@ -17,19 +17,6 @@
     "separator": "   "
   },
   "modules": [
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
-    "break",
     "break",
     "break",
     "title",

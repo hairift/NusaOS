@@ -53,7 +53,7 @@ static void gambar_panel(void) {
   XFillRectangle(layar, jendela, pena, 0, 0, 276, 286);
   if (maskot) XPutImage(layar, jendela, pena, maskot, 0, 0, 0, 28, 276, 222);
   tulis(308, 50, "NusaOS", judul, &tinta);
-  tulis(310, 80, "Komodo   /   0.2.0", teks, &laut);
+  tulis(310, 80, "Komodo   /   0.2.1", teks, &laut);
   tulis(310, 122, "Arsitektur", teks, &tinta);
   tulis(450, 122, sistem.machine, teks, &laut);
   tulis(310, 151, "Desktop", teks, &tinta);

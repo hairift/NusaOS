@@ -53,4 +53,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
-          gh release create v0.2.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "NusaOS 0.2.0 · Komodo" --notes "Pengujian desktop Pesisir" NusaOS.iso SHA256SUMS
+          gh release create v0.2.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "NusaOS 0.2.1 · Komodo" --notes "Pengujian desktop Pesisir" NusaOS.iso SHA256SUMS

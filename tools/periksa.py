@@ -23,6 +23,8 @@ paket = set((akar / "tools/paket.txt").read_text().splitlines())
 assert {"fastfetch", "jwm", "freedoom", "xorg-server", "st", "feh"} <= paket
 print("Konfigurasi panel, ikon, tautan lokal, logo dan paket utama tersedia.")
 baris = (akar / "desktop" / logo).read_text().splitlines()
+assert len(baris) == 18 and max(map(len, baris)) == 47
+baris = (akar / "desktop/komodo.txt").read_text().splitlines()
 assert len(baris) == 50 and max(map(len, baris)) == 130
 assert {"font-jetbrains-mono", "libxi-dev"} <= paket
 for item in panel.iter("Program"):
