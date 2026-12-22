@@ -2,7 +2,7 @@
 
 ## Menjalankan ISO
 
-1. Unduh `NusaOS.iso` dan `SHA256SUMS` dari [rilis Komodo](https://github.com/hairift/NusaOS/releases/tag/v0.1.0) ke direktori yang sama.
+1. Unduh `NusaOS.iso` dan `SHA256SUMS` dari [rilis Komodo](https://github.com/hairift/NusaOS/releases/tag/v0.2.0) ke direktori yang sama.
 2. Di Linux, jalankan `sha256sum -c SHA256SUMS`. Di PowerShell, bandingkan keluaran `Get-FileHash .\NusaOS.iso -Algorithm SHA256` dengan isi `SHA256SUMS`. Jika berbeda, unduh ulang.
 3. Jalankan perintah berikut dari direktori unduhan.
 
@@ -24,12 +24,17 @@ sudo apt install build-essential git curl wget ca-certificates nasm xorriso e2fs
 git clone https://github.com/hairift/NusaOS.git
 cd NusaOS
 make kernel
+mkdir -p build/uji
 sudo make iso
 sha256sum NusaOS.iso > SHA256SUMS
 make qemu
 ```
 
 `make kernel` mengambil uACPI dan membuat `target/boot/kernel.bin`. `sudo make iso` menyiapkan Limine, mengunduh sistem dasar musl, memasang paket, membangun aplikasi dan menulis `NusaOS.iso`. Versi revisi paket dalam cabang Alpine 3.21 dapat berubah sehingga hasil kompilasi ulang bisa memiliki nilai SHA-256 berbeda.
+
+## Menguji ISO secara otomatis
+
+Jalankan `python3 tools/uji-boot.py --scsi` setelah merakit ISO. Pengujian membuka panel Tentang, menutupnya, menekan Ctrl+Alt+T lalu mengetik `fastfetch`. Periksa ketiga gambar PPM dan `serial.log` dalam `build/uji`. Jika mesin berhenti sebelum prompt muncul, lihat galat pada log serial.
 
 ## Disk virtual yang bisa ditulis
 

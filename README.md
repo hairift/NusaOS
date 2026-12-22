@@ -1,12 +1,12 @@
 <p align="center"><img src="desktop/komodo.png" alt="Maskot komodo NusaOS" width="156"></p>
 
-# NusaOS 0.1 · Komodo
+# NusaOS 0.2 · Komodo
 
-NusaOS adalah sistem operasi eksperimental x86-64 dengan kernel monolitik dalam C dan Assembly. Desktop **Pesisir** memadukan Xorg, pengelola jendela JWM, panel aplikasi, dan pemandangan yang terinspirasi Pulau Padar.
+NusaOS adalah sistem operasi eksperimental x86-64 dengan kernel monolitik dalam C dan Assembly. Desktop **Pesisir** memadukan Xorg, pengelola jendela JWM, panel aplikasi, dan lima pilihan [latar Nusantara](docs/latar.md).
 
-[Unduh ISO dan SHA-256](https://github.com/hairift/NusaOS/releases/tag/v0.1.0) · [Panduan menjalankan](docs/install.md) · [Arsitektur](docs/arsitektur.md) · [Ikut mengembangkan](docs/contributing.md)
+[Unduh ISO 0.2.0 dan SHA-256](https://github.com/hairift/NusaOS/releases/tag/v0.2.0) · [Panduan menjalankan](docs/install.md) · [Arsitektur](docs/arsitektur.md) · [Ikut mengembangkan](docs/contributing.md)
 
-![Desktop Pesisir dengan menu Mulai dan Fastfetch di mesin virtual](docs/gambar/pesisir.png)
+![Perintah fastfetch di terminal NusaOS dengan komodo ASCII](docs/gambar/fastfetch.png)
 
 ## Mengapa saya membuat NusaOS?
 
@@ -22,19 +22,27 @@ Unduh `NusaOS.iso`, lalu jalankan dengan QEMU di Linux. Gunakan satu prosesor vi
 qemu-system-x86_64 -accel tcg -cpu max -m 4096 -device virtio-scsi-pci,id=scsi -drive file=NusaOS.iso,media=cdrom,if=none,id=cd,format=raw,readonly=on -device scsi-cd,drive=cd,bus=scsi.0,bootindex=1 -vga vmware -nic user,model=e1000
 ```
 
-Tunggu sampai panel bawah muncul. Pemuatan volume ke RAM bisa memakan waktu beberapa menit. Klik lambang **N** di kiri bawah atau tekan **Ctrl+Esc**. Pilih **Tentang NusaOS** lalu tekan **Enter** untuk membuka Fastfetch.
+Tunggu sampai panel bawah muncul. Pemuatan volume ke RAM bisa memakan waktu beberapa menit. Klik lambang **N** di kiri bawah atau tekan **Ctrl+Esc**. Untuk mencoba Fastfetch sendiri, tekan **Ctrl+Alt+T**, ketik `fastfetch`, lalu tekan **Enter**. Perintah `which fastfetch` menunjukkan letak program dan `fastfetch --version` menampilkan versinya.
 
 > ISO berjalan di RAM. Perubahan hilang ketika mesin virtual dimatikan. Sesi menggunakan akun root. Gunakan mesin virtual terisolasi tanpa memasang disk fisik atau menyimpan data penting.
 
 ## Galeri
 
-Tangkapan layar berikut berasal dari QEMU pada resolusi 1280 × 720. Desktop, panel Tentang dan Fastfetch direkam dari ISO rilis. Tampilan menu dan permainan direkam saat pengujian disk virtual AHCI.
+Lihat [perintah dan hasil uji aplikasi](docs/aplikasi.md). Gambar diambil langsung dari QEMU. Rekaman ISO dan disk pengembangan memakai resolusi 1920 × 1080.
 
-| Desktop Pesisir | Informasi sistem |
+| Bash dan Fastfetch | NEdit dan penampil gambar feh |
 | --- | --- |
-| ![Latar Padar dan panel bawah](docs/gambar/desktop.png) | ![Komodo pada panel Tentang](docs/gambar/tentang.png) |
-| **Fastfetch dengan komodo ASCII** | **Freedoom dalam Chocolate Doom** |
-| ![Terminal](docs/gambar/fastfetch.png) | ![Permainan dalam jendela](docs/gambar/permainan.png) |
+| ![Menjalankan perintah di terminal](docs/gambar/perintah.png) | ![Profil shell dan gambar Padar](docs/gambar/editor.png) |
+| **Thunar dan MPV memutar Bad Apple** | **ClassiCube di Pesisir** |
+| ![Video di latar Bromo](docs/gambar/thunar-mpv.jpg) | ![ClassiCube dengan perender perangkat lunak](docs/gambar/classicube.png) |
+| **Wikipedia di NetSurf** | **HexChat di Libera.Chat dengan TLS 1.3** |
+| ![Pulau Padar](docs/gambar/wikipedia.png) | ![Koneksi TLS](docs/gambar/hexchat.png) |
+| **Freedoom dalam Chocolate Doom** | **Pesisir saat fajar di Bromo** |
+| ![Freedoom](docs/gambar/permainan.png) | ![Pilihan latar Bromo](docs/gambar/bromo.jpg) |
+
+**Quake dan ClassiCube**
+
+![Demo Quake dan dunia ClassiCube pada disk uji](docs/gambar/quake.png)
 
 ## Pintasan desktop
 
@@ -55,7 +63,7 @@ Untuk mengubah desktop, sunting [pengaturan JWM](target/root/.jwmrc), [ikon](des
 
 Kernel menyediakan penjadwalan preemptif, pemuatan ELF64, panggilan sistem bergaya Linux, Ext2, FAT32 dan jaringan TCP/IP. Aplikasi memakai musl dan paket Alpine. Lingkungan ini masih memiliki keterbatasan pada panggilan sistem, akselerasi grafis, penggunaan memori dan pengandar perangkat. Baca [hasil uji dan batasan](docs/pengujian.md) sebelum mencoba.
 
-Pilih **DOOM · Freedoom** untuk bermain langsung. Bagi pemilik data Quake, mesin QuakeSpasm tersedia lewat terminal. Aplikasi lain mencakup Thunar, NEdit, Links, NetSurf, MPV, HexChat, GCC dan Python. Lihat [daftar versi paket](docs/paket-0.1.0.txt).
+Pilih **ClassiCube** atau **DOOM · Freedoom** untuk bermain langsung. Mesin QuakeSpasm disertakan, tetapi GLX masih dinonaktifkan. Uji Quake memakai SDLQuake pada disk terpisah. Aplikasi lain mencakup Thunar, NEdit, Links, NetSurf, MPV, HexChat, GCC dan Python. Lihat [daftar paket yang dipasang](tools/paket.txt).
 
 ## Lisensi dan penghargaan
 
